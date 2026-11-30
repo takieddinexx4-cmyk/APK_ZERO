@@ -26,7 +26,7 @@ class ManifestAdModifier {
 
         val root = manifest.manifestElement
         if (root != null) {
-            val perms = root.getElements("uses-permission").toList()
+            val perms = root.getElements("uses-permission").asSequence().toList()
             for (perm in perms) {
                 val name = perm.searchAttributeByName("name")?.valueAsString ?: continue
                 if (name in permissionsToRemove) {
@@ -39,7 +39,7 @@ class ManifestAdModifier {
             if (app != null) {
                 val componentTags = listOf("activity", "activity-alias", "service", "receiver", "provider")
                 for (tag in componentTags) {
-                    val elements = app.getElements(tag).toList()
+                    val elements = app.getElements(tag).asSequence().toList()
                     for (el in elements) {
                         val name = el.searchAttributeByName("name")?.valueAsString ?: continue
                         if (name in componentsToRemove) {
@@ -48,7 +48,7 @@ class ManifestAdModifier {
                         }
                     }
                 }
-                val metas = app.getElements("meta-data").toList()
+                val metas = app.getElements("meta-data").asSequence().toList()
                 for (meta in metas) {
                     val name = meta.searchAttributeByName("name")?.valueAsString ?: continue
                     if (name in metaDataToRemove) {
