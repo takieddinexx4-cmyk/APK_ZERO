@@ -9,7 +9,7 @@ on:
       zip_file:
         description: 'ZIP file in repository root to unpack safely'
         required: false
-        default: 'APK-ZERO-Project.zip'
+        default: ''
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Safely unpack ZIP (reject path traversal & flatten single wrapper folder)
+      - name: Safely unpack ZIP (skip .github/workflows to satisfy GITHUB_TOKEN policy)
         env:
           INPUT_ZIP: ${{ github.event.inputs.zip_file }}
         run: |
@@ -88,6 +88,9 @@ jobs:
 
           for item in src_root.rglob("*"):
               rel = item.relative_to(src_root)
+              # GitHub Actions GITHUB_TOKEN cannot create/update .github/workflows/* files
+              if len(rel.parts) >= 2 and rel.parts[0] == ".github" and rel.parts[1] == "workflows":
+                  continue
               dest = repo / rel
               if item.is_dir():
                   dest.mkdir(parents=True, exist_ok=True)
