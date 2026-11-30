@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK ZERO</string>
+    <string name="tagline">CLEAN APK. PURE EXPERIENCE.</string>
+    <string name="import_apk">Import APK / APKS / XAPK</string>
+    <string name="safe_mode">Safe Mode (Default)</string>
+    <string name="advanced_mode">Advanced Mode</string>
+    <string name="consent_title">Authorization Required</string>
+    <string name="consent_body">I own this app or have permission to modify it. APK ZERO never bypasses DRM, licensing (LVL), Play Integrity, or billing.</string>
+    <string name="consent_confirm">I Confirm &amp; Continue</string>
+    <string name="signature_notice">This rebuilt APK carries a new cryptographic signature. You may need to uninstall the original app before installing this build.</string>
+</resources>

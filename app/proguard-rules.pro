@@ -1,0 +1,6 @@
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep class com.apkzero.model.** { *; }
+-keep class com.reandroid.** { *; }
+-keep class com.android.tools.smali.** { *; }
+-keep class com.android.apksig.** { *; }
+-dontwarn org.bouncycastle.**

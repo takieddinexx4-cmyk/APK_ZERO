@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK ZERO</string>
+    <string name="tagline">تطبيق نظيف. تجربة نقية.</string>
+    <string name="import_apk">استيراد APK / APKS / XAPK</string>
+    <string name="safe_mode">الوضع الآمن (افتراضي)</string>
+    <string name="advanced_mode">الوضع المتقدم</string>
+    <string name="consent_title">تأكيد الصلاحية مطلوب</string>
+    <string name="consent_body">أؤكد أنني أملك هذا التطبيق أو لدي إذن لتعديله. لا يقوم APK ZERO أبداً بتجاوز الحماية أو التراخيص أو الدفع.</string>
+    <string name="consent_confirm">أوافق وأتابع</string>
+    <string name="signature_notice">تحمل النسخة المعاد بناؤها توقيعاً جديداً، وقد تحتاج لإزالة التطبيق الأصلي قبل التثبيت.</string>
+</resources>

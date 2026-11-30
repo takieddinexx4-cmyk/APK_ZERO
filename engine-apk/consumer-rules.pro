@@ -1,0 +1,3 @@
+-keep class com.reandroid.** { *; }
+-keep class com.android.tools.smali.** { *; }
+-keep class com.android.apksig.** { *; }

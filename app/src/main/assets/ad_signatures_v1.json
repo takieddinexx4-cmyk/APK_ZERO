@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 1,
+  "dbVersion": "2026.11.1",
+  "updatedAt": "2026-11-30T00:00:00Z",
+  "networks": [
+    {
+      "id": "admob",
+      "name": "Google AdMob / Mobile Ads",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.google.android.gms.ads",
+        "com.google.ads"
+      ],
+      "manifestComponents": [
+        "com.google.android.gms.ads.AdActivity",
+        "com.google.android.gms.ads.AdService",
+        "com.google.android.gms.ads.MobileAdsInitProvider",
+        "com.google.android.gms.ads.OutOfContextTestingActivity"
+      ],
+      "metaDataKeys": [
+        "com.google.android.gms.ads.APPLICATION_ID",
+        "com.google.android.gms.ads.AD_MANAGER_APP",
+        "com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
+      ],
+      "permissions": [
+        "com.google.android.gms.permission.AD_ID"
+      ],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "admob",
+        "google_ads"
+      ],
+      "resourcePatterns": [
+        "admob_",
+        "gnt_template"
+      ],
+      "domains": [
+        "googleads.g.doubleclick.net",
+        "pagead2.googlesyndication.com",
+        "adservice.google.com",
+        "csi.gstatic.com"
+      ],
+      "initHooks": [
+        "Lcom/google/android/gms/ads/MobileAds;->initialize"
+      ]
+    },
+    {
+      "id": "meta_audience_network",
+      "name": "Meta Audience Network",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.facebook.ads"
+      ],
+      "manifestComponents": [
+        "com.facebook.ads.AudienceNetworkActivity",
+        "com.facebook.ads.AudienceNetworkContentProvider"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [
+        "libadsp.so"
+      ],
+      "assetPatterns": [
+        "facebook_ads",
+        "audience_network"
+      ],
+      "resourcePatterns": [
+        "fb_ad_",
+        "com_facebook_ads"
+      ],
+      "domains": [
+        "an.facebook.com",
+        "graph.facebook.com/network_ads_common"
+      ],
+      "initHooks": [
+        "Lcom/facebook/ads/AudienceNetworkAds;->initialize"
+      ]
+    },
+    {
+      "id": "unity_ads",
+      "name": "Unity Ads",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.unity3d.ads",
+        "com.unity3d.services.ads"
+      ],
+      "manifestComponents": [
+        "com.unity3d.services.ads.adunit.AdUnitActivity",
+        "com.unity3d.services.ads.adunit.AdUnitTransparentActivity",
+        "com.unity3d.services.ads.adunit.AdUnitSoftwareActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [
+        "libunityads.so"
+      ],
+      "assetPatterns": [
+        "unityads"
+      ],
+      "resourcePatterns": [
+        "unity_ads_"
+      ],
+      "domains": [
+        "adserver.unityads.unity3d.com",
+        "auction.unityads.unity3d.com",
+        "config.unityads.unity3d.com"
+      ],
+      "initHooks": [
+        "Lcom/unity3d/ads/UnityAds;->initialize"
+      ]
+    },
+    {
+      "id": "applovin",
+      "name": "AppLovin MAX",
+      "category": "MEDIATION",
+      "packagePrefixes": [
+        "com.applovin.adview",
+        "com.applovin.impl.adview",
+        "com.applovin.mediation",
+        "com.applovin.sdk"
+      ],
+      "manifestComponents": [
+        "com.applovin.adview.AppLovinFullscreenActivity",
+        "com.applovin.adview.AppLovinFullscreenThemedActivity",
+        "com.applovin.sdk.AppLovinWebViewActivity",
+        "com.applovin.mediation.MaxDebuggerActivity",
+        "com.applovin.sdk.AppLovinInitProvider"
+      ],
+      "metaDataKeys": [
+        "applovin.sdk.key"
+      ],
+      "permissions": [
+        "com.applovin.array.apphub.permission.BIND_APPHUB_SERVICE"
+      ],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "applovin"
+      ],
+      "resourcePatterns": [
+        "applovin_",
+        "max_native_"
+      ],
+      "domains": [
+        "d.applovin.com",
+        "a.applovin.com",
+        "ms.applovin.com",
+        "rt.applovin.com"
+      ],
+      "initHooks": [
+        "Lcom/applovin/sdk/AppLovinSdk;->initializeSdk"
+      ]
+    },
+    {
+      "id": "pangle",
+      "name": "Pangle (ByteDance Ads)",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.bytedance.sdk.openadsdk",
+        "com.pgl.ssdk"
+      ],
+      "manifestComponents": [
+        "com.bytedance.sdk.openadsdk.activity.TTLandingPageActivity",
+        "com.bytedance.sdk.openadsdk.activity.TTRewardVideoActivity",
+        "com.bytedance.sdk.openadsdk.activity.TTFullScreenVideoActivity",
+        "com.bytedance.sdk.openadsdk.multipro.TTMultiProvider"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [
+        "libPglbizssdk_ml.so",
+        "libnms.so"
+      ],
+      "assetPatterns": [
+        "pangle",
+        "tt_ad"
+      ],
+      "resourcePatterns": [
+        "tt_ad_",
+        "tt_pangle_"
+      ],
+      "domains": [
+        "api-access.pangolin-sdk-toutiao.com",
+        "sf16-fe-tos-sg.i18n-pglstatp.com",
+        "log-api.pangolin-sdk-toutiao.com"
+      ],
+      "initHooks": [
+        "Lcom/bytedance/sdk/openadsdk/api/init/PAGSdk;->init"
+      ]
+    },
+    {
+      "id": "mintegral",
+      "name": "Mintegral (MBridge)",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.mbridge.msdk"
+      ],
+      "manifestComponents": [
+        "com.mbridge.msdk.activity.MBCommonActivity",
+        "com.mbridge.msdk.reward.player.MBRewardVideoActivity",
+        "com.mbridge.msdk.out.LoadingActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "mbridge",
+        "mintegral"
+      ],
+      "resourcePatterns": [
+        "mbridge_"
+      ],
+      "domains": [
+        "net.rayjump.com",
+        "configure.rayjump.com",
+        "hb.rayjump.com"
+      ],
+      "initHooks": [
+        "Lcom/mbridge/msdk/out/MBridgeSDKFactory;->getMBridgeSDK"
+      ]
+    },
+    {
+      "id": "ironsource",
+      "name": "ironSource / LevelPlay",
+      "category": "MEDIATION",
+      "packagePrefixes": [
+        "com.ironsource.mediationsdk",
+        "com.ironsource.sdk"
+      ],
+      "manifestComponents": [
+        "com.ironsource.sdk.controller.ControllerActivity",
+        "com.ironsource.sdk.controller.InterstitialActivity",
+        "com.ironsource.sdk.controller.OpenUrlActivity",
+        "com.ironsource.lifecycle.IronsourceLifecycleProvider"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "ironsource"
+      ],
+      "resourcePatterns": [
+        "ironsource_"
+      ],
+      "domains": [
+        "init.supersonicads.com",
+        "outcome-ssp.supersonicads.com",
+        "logs.ironsrc.mobi"
+      ],
+      "initHooks": [
+        "Lcom/ironsource/mediationsdk/IronSource;->init"
+      ]
+    },
+    {
+      "id": "vungle_liftoff",
+      "name": "Vungle / Liftoff Monetize",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.vungle.ads",
+        "com.vungle.warren"
+      ],
+      "manifestComponents": [
+        "com.vungle.ads.internal.ui.VungleActivity",
+        "com.vungle.warren.ui.VungleActivity",
+        "com.vungle.ads.VungleProvider"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "vungle"
+      ],
+      "resourcePatterns": [
+        "vungle_"
+      ],
+      "domains": [
+        "ads.api.vungle.com",
+        "config.ads.vungle.com",
+        "events.ads.vungle.com"
+      ],
+      "initHooks": [
+        "Lcom/vungle/ads/VungleAds;->init"
+      ]
+    },
+    {
+      "id": "chartboost",
+      "name": "Chartboost",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.chartboost.sdk"
+      ],
+      "manifestComponents": [
+        "com.chartboost.sdk.view.CBImpressionActivity",
+        "com.chartboost.sdk.CBImpressionActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "chartboost"
+      ],
+      "resourcePatterns": [
+        "cb_ad_"
+      ],
+      "domains": [
+        "live.chartboost.com",
+        "da.chartboost.com"
+      ],
+      "initHooks": [
+        "Lcom/chartboost/sdk/Chartboost;->startWithAppId"
+      ]
+    },
+    {
+      "id": "inmobi",
+      "name": "InMobi Ads",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.inmobi.ads",
+        "com.inmobi.sdk"
+      ],
+      "manifestComponents": [
+        "com.inmobi.ads.rendering.InMobiAdActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "inmobi"
+      ],
+      "resourcePatterns": [
+        "inmobi_"
+      ],
+      "domains": [
+        "ads.inmobi.com",
+        "config.inmobi.com",
+        "telemetry.sdk.inmobi.com"
+      ],
+      "initHooks": [
+        "Lcom/inmobi/sdk/InMobiSdk;->init"
+      ]
+    },
+    {
+      "id": "tapjoy",
+      "name": "Tapjoy",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.tapjoy"
+      ],
+      "manifestComponents": [
+        "com.tapjoy.TJAdUnitActivity",
+        "com.tapjoy.TJContentActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "tapjoy"
+      ],
+      "resourcePatterns": [
+        "tapjoy_"
+      ],
+      "domains": [
+        "rpc.tapjoy.com",
+        "connect.tapjoy.com",
+        "placements.tapjoy.com"
+      ],
+      "initHooks": [
+        "Lcom/tapjoy/Tapjoy;->connect"
+      ]
+    },
+    {
+      "id": "yandex_ads",
+      "name": "Yandex Mobile Ads",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.yandex.mobile.ads"
+      ],
+      "manifestComponents": [
+        "com.yandex.mobile.ads.common.AdActivity",
+        "com.yandex.mobile.ads.core.initializer.MobileAdsInitializeProvider"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "yandex_ads"
+      ],
+      "resourcePatterns": [
+        "monetization_ads_",
+        "yandex_ads_"
+      ],
+      "domains": [
+        "mobile.yandexadexchange.net",
+        "an.yandex.ru"
+      ],
+      "initHooks": [
+        "Lcom/yandex/mobile/ads/common/MobileAds;->initialize"
+      ]
+    },
+    {
+      "id": "tencent_gdt",
+      "name": "Tencent GDT (YouLiangHui)",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.qq.e.ads",
+        "com.qq.e.comm"
+      ],
+      "manifestComponents": [
+        "com.qq.e.ads.ADActivity",
+        "com.qq.e.ads.PortraitADActivity",
+        "com.qq.e.ads.LandscapeADActivity",
+        "com.qq.e.comm.DownloadService"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [
+        "libyaqbasic.so",
+        "libyaqpro.so"
+      ],
+      "assetPatterns": [
+        "gdt_plugin"
+      ],
+      "resourcePatterns": [
+        "gdt_"
+      ],
+      "domains": [
+        "mi.gdt.qq.com",
+        "v.gdt.qq.com",
+        "sdk.e.qq.com"
+      ],
+      "initHooks": [
+        "Lcom/qq/e/comm/managers/GDTAdSdk;->init"
+      ]
+    },
+    {
+      "id": "kuaishou_ads",
+      "name": "Kuaishou Ads (Kwai)",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.kwad.sdk",
+        "com.kwad.components.ad"
+      ],
+      "manifestComponents": [
+        "com.kwad.sdk.api.proxy.app.KsRewardVideoActivity",
+        "com.kwad.sdk.api.proxy.app.KsFullScreenVideoActivity",
+        "com.kwad.sdk.api.proxy.app.AdWebViewActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [
+        "libkwad-fb.so"
+      ],
+      "assetPatterns": [
+        "ksad"
+      ],
+      "resourcePatterns": [
+        "ksad_"
+      ],
+      "domains": [
+        "open.e.kuaishou.com",
+        "adx.e.kuaishou.com"
+      ],
+      "initHooks": [
+        "Lcom/kwad/sdk/api/KsAdSDK;->init"
+      ]
+    },
+    {
+      "id": "baidu_mobads",
+      "name": "Baidu MobAds",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.baidu.mobads"
+      ],
+      "manifestComponents": [
+        "com.baidu.mobads.sdk.api.AppActivity",
+        "com.baidu.mobads.sdk.api.MobRewardVideoActivity",
+        "com.baidu.mobads.sdk.api.BdFileProvider"
+      ],
+      "metaDataKeys": [
+        "BaiduMobAd_APP_ID"
+      ],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "bdxadsdk"
+      ],
+      "resourcePatterns": [
+        "bd_ad_"
+      ],
+      "domains": [
+        "mobads.baidu.com",
+        "mobads-logs.baidu.com"
+      ],
+      "initHooks": [
+        "Lcom/baidu/mobads/sdk/api/BDAdConfig;->init"
+      ]
+    },
+    {
+      "id": "xiaomi_ads",
+      "name": "Xiaomi MiMo Ads",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.miui.zeus.mimo.sdk"
+      ],
+      "manifestComponents": [
+        "com.miui.zeus.mimo.sdk.view.WebViewActivity",
+        "com.miui.zeus.mimo.sdk.action.ActionExecuteService"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "mimo_ad"
+      ],
+      "resourcePatterns": [
+        "mimo_"
+      ],
+      "domains": [
+        "api.ad.xiaomi.com",
+        "sdkconfig.ad.xiaomi.com"
+      ],
+      "initHooks": [
+        "Lcom/miui/zeus/mimo/sdk/MimoSdk;->init"
+      ]
+    },
+    {
+      "id": "huawei_ads",
+      "name": "Huawei Ads Kit (Petal Ads)",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.huawei.hms.ads",
+        "com.huawei.openalliance.ad"
+      ],
+      "manifestComponents": [
+        "com.huawei.openalliance.ad.activity.PPSLauncherActivity",
+        "com.huawei.openalliance.ad.activity.PPSBridgeActivity",
+        "com.huawei.openalliance.ad.activity.PPSNotificationActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "hiad"
+      ],
+      "resourcePatterns": [
+        "hiad_"
+      ],
+      "domains": [
+        "adx-dra.op.hicloud.com",
+        "events-dra.op.hicloud.com"
+      ],
+      "initHooks": [
+        "Lcom/huawei/hms/ads/HwAds;->init"
+      ]
+    },
+    {
+      "id": "oppo_ads",
+      "name": "OPPO Union Ads (HeyTap)",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.heytap.msp.mobad",
+        "com.oppo.mobad"
+      ],
+      "manifestComponents": [
+        "com.heytap.msp.mobad.api.ad.InterstitialActivity",
+        "com.heytap.msp.mobad.api.ad.RewardVideoActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "heytap_ad",
+        "oppo_ad"
+      ],
+      "resourcePatterns": [
+        "mobad_"
+      ],
+      "domains": [
+        "uapi.ads.heytapmobi.com",
+        "adx.ads.heytapmobi.com"
+      ],
+      "initHooks": [
+        "Lcom/heytap/msp/mobad/api/MobAdManager;->init"
+      ]
+    },
+    {
+      "id": "digital_turbine_fyber",
+      "name": "Digital Turbine / Fyber",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.fyber.inneractive.sdk",
+        "com.fyber.marketplace"
+      ],
+      "manifestComponents": [
+        "com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity",
+        "com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "fyber",
+        "inneractive"
+      ],
+      "resourcePatterns": [
+        "ia_ad_",
+        "fyber_"
+      ],
+      "domains": [
+        "wv.inner-active.mobi",
+        "event.inner-active.mobi"
+      ],
+      "initHooks": [
+        "Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize"
+      ]
+    },
+    {
+      "id": "start_io",
+      "name": "Start.io (StartApp)",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.startapp.sdk"
+      ],
+      "manifestComponents": [
+        "com.startapp.sdk.adsbase.consent.ConsentActivity",
+        "com.startapp.sdk.ads.interstitials.OverlayActivity",
+        "com.startapp.sdk.adsbase.StartAppInitProvider"
+      ],
+      "metaDataKeys": [
+        "com.startapp.sdk.APPLICATION_ID"
+      ],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "startapp"
+      ],
+      "resourcePatterns": [
+        "startapp_"
+      ],
+      "domains": [
+        "req.startappservice.com",
+        "imp.startappservice.com"
+      ],
+      "initHooks": [
+        "Lcom/startapp/sdk/adsbase/StartAppSDK;->init"
+      ]
+    },
+    {
+      "id": "amazon_aps",
+      "name": "Amazon Publisher Services (APS)",
+      "category": "AD_NETWORK",
+      "packagePrefixes": [
+        "com.amazon.device.ads"
+      ],
+      "manifestComponents": [
+        "com.amazon.device.ads.DTBInterstitialActivity",
+        "com.amazon.device.ads.DTBAdActivity"
+      ],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [
+        "aps_ad"
+      ],
+      "resourcePatterns": [
+        "mraid_"
+      ],
+      "domains": [
+        "aax-us-east.amazon-adsystem.com",
+        "mads.amazon-adsystem.com"
+      ],
+      "initHooks": [
+        "Lcom/amazon/device/ads/AdRegistration;->getInstance"
+      ]
+    },
+    {
+      "id": "mediation_adapters",
+      "name": "Mediation Adapters (AdMob / MAX / LevelPlay)",
+      "category": "MEDIATION",
+      "packagePrefixes": [
+        "com.google.ads.mediation",
+        "com.applovin.mediation.adapters",
+        "com.ironsource.adapters"
+      ],
+      "manifestComponents": [],
+      "metaDataKeys": [],
+      "permissions": [],
+      "nativeLibs": [],
+      "assetPatterns": [],
+      "resourcePatterns": [],
+      "domains": [],
+      "initHooks": []
+    }
+  ],
+  "falsePositiveExclusions": [
+    "com.google.firebase.analytics",
+    "com.google.firebase.crashlytics",
+    "com.google.firebase.auth",
+    "com.google.firebase.messaging",
+    "com.google.firebase.appcheck",
+    "com.google.android.gms.auth",
+    "com.google.android.gms.maps",
+    "com.google.android.play.core.integrity",
+    "com.android.vending.licensing",
+    "com.android.billingclient",
+    "io.sentry",
+    "com.amplitude",
+    "com.mixpanel",
+    "okhttp3",
+    "retrofit2",
+    "com.squareup.okhttp"
+  ]
+}
