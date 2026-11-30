@@ -1,0 +1,120 @@
+name: Safe ZIP Unpack & Commit
+
+on:
+  push:
+    paths:
+      - '*.zip'
+  workflow_dispatch:
+    inputs:
+      zip_file:
+        description: 'ZIP file in repository root to unpack safely'
+        required: false
+        default: 'APK-ZERO-Project.zip'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  unpack:
+    name: Safely extract uploaded ZIP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Safely unpack ZIP (reject path traversal & flatten single wrapper folder)
+        env:
+          INPUT_ZIP: ${{ github.event.inputs.zip_file }}
+        run: |
+          python3 - << 'PYEOF'
+          import os, sys, zipfile, shutil
+          from pathlib import Path
+
+          repo = Path(".").resolve()
+          zip_name = os.environ.get("INPUT_ZIP") or ""
+          if not zip_name:
+              zips = sorted(repo.glob("*.zip"))
+              if not zips:
+                  print("No ZIP archive found in repository root.")
+                  sys.exit(0)
+              zip_path = zips[0]
+          else:
+              zip_path = (repo / zip_name).resolve()
+
+          if not zip_path.exists():
+              print(f"Archive not found: {zip_path}")
+              sys.exit(1)
+
+          staging = repo / ".unpack_staging"
+          if staging.exists():
+              shutil.rmtree(staging)
+          staging.mkdir(parents=True)
+
+          MAX_ENTRIES = 50000
+          MAX_BYTES = 512 * 1024 * 1024
+          total_bytes = 0
+
+          with zipfile.ZipFile(zip_path, "r") as zf:
+              infos = zf.infolist()
+              if len(infos) > MAX_ENTRIES:
+                  raise RuntimeError("ZIP entry count exceeds safe limit")
+              for info in infos:
+                  name = info.filename.replace("\\", "/")
+                  if name.startswith("/") or ".." in Path(name).parts:
+                      raise RuntimeError(f"Blocked Zip-Slip path: {info.filename}")
+                  target = (staging / name).resolve()
+                  if not str(target).startswith(str(staging.resolve())):
+                      raise RuntimeError(f"Blocked path escape: {info.filename}")
+                  if info.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                      continue
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with zf.open(info, "r") as src, open(target, "wb") as dst:
+                      while True:
+                          chunk = src.read(65536)
+                          if not chunk:
+                              break
+                          total_bytes += len(chunk)
+                          if total_bytes > MAX_BYTES:
+                              raise RuntimeError("Decompressed size exceeds safe limit")
+                          dst.write(chunk)
+
+          top_items = [p for p in staging.iterdir() if p.name != "__MACOSX"]
+          src_root = top_items[0] if (len(top_items) == 1 and top_items[0].is_dir()) else staging
+
+          for item in src_root.rglob("*"):
+              rel = item.relative_to(src_root)
+              dest = repo / rel
+              if item.is_dir():
+                  dest.mkdir(parents=True, exist_ok=True)
+              else:
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(item, dest)
+
+          shutil.rmtree(staging)
+          zip_path.unlink()
+          print(f"Successfully unpacked and removed {zip_path.name}")
+          PYEOF
+
+      - name: Commit unpacked files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: safely unpack project ZIP archive"
+          git push
+
+      - name: Trigger Android CI workflow
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run android-build.yml || true
