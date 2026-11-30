@@ -187,34 +187,62 @@ class AlignedZipWriter(outputFile: File) : Closeable {
         }
 
         /**
-         * Verifies data offset alignment for STORED entries inside a built APK.
+         * Verifies data offset alignment for STORED entries inside a built APK
+         * by reading exact local header offsets from the ZIP Central Directory.
          */
         fun verifyAlignment(apkFile: File): Map<String, Boolean> {
             val results = LinkedHashMap<String, Boolean>()
             java.io.RandomAccessFile(apkFile, "r").use { raf ->
                 val fileLen = raf.length()
-                var pos = 0L
-                val header = ByteArray(30)
-                while (pos + 30 <= fileLen) {
-                    raf.seek(pos)
-                    raf.readFully(header)
-                    val sig = ByteBuffer.wrap(header, 0, 4).order(ByteOrder.LITTLE_ENDIAN).int
-                    if (sig != 0x04034B50) break
-                    val method = ByteBuffer.wrap(header, 8, 2).order(ByteOrder.LITTLE_ENDIAN).short.toInt() and 0xFFFF
-                    val compSize = ByteBuffer.wrap(header, 18, 4).order(ByteOrder.LITTLE_ENDIAN).int.toLong() and 0xFFFFFFFFL
-                    val nameLen = ByteBuffer.wrap(header, 26, 2).order(ByteOrder.LITTLE_ENDIAN).short.toInt() and 0xFFFF
-                    val extraLen = ByteBuffer.wrap(header, 28, 2).order(ByteOrder.LITTLE_ENDIAN).short.toInt() and 0xFFFF
+                val searchLen = minOf(fileLen, 65_557L).toInt()
+                val tail = ByteArray(searchLen)
+                raf.seek(fileLen - searchLen)
+                raf.readFully(tail)
+
+                var eocdIdx = -1
+                for (i in searchLen - 22 downTo 0) {
+                    if (tail[i] == 0x50.toByte() && tail[i + 1] == 0x4B.toByte() &&
+                        tail[i + 2] == 0x05.toByte() && tail[i + 3] == 0x06.toByte()
+                    ) {
+                        eocdIdx = i
+                        break
+                    }
+                }
+                if (eocdIdx < 0) return results
+
+                val eocd = ByteBuffer.wrap(tail, eocdIdx, 22).order(ByteOrder.LITTLE_ENDIAN)
+                val entryCount = eocd.getShort(10).toInt() and 0xFFFF
+                val cdOffset = eocd.getInt(16).toLong() and 0xFFFFFFFFL
+
+                var cdPos = cdOffset
+                val cdHeader = ByteArray(46)
+                val lfhHeader = ByteArray(30)
+                repeat(entryCount) {
+                    raf.seek(cdPos)
+                    raf.readFully(cdHeader)
+                    val cdBuf = ByteBuffer.wrap(cdHeader).order(ByteOrder.LITTLE_ENDIAN)
+                    if (cdBuf.getInt(0) != 0x02014B50) return results
+                    val method = cdBuf.getShort(10).toInt() and 0xFFFF
+                    val nameLen = cdBuf.getShort(28).toInt() and 0xFFFF
+                    val extraLen = cdBuf.getShort(30).toInt() and 0xFFFF
+                    val commentLen = cdBuf.getShort(32).toInt() and 0xFFFF
+                    val localHeaderOffset = cdBuf.getInt(42).toLong() and 0xFFFFFFFFL
+
                     val nameBytes = ByteArray(nameLen)
                     raf.readFully(nameBytes)
                     val name = String(nameBytes, Charsets.UTF_8)
-                    val dataOffset = pos + 30L + nameLen + extraLen
-                    if (method == ZipEntry.STORED) {
+
+                    if (method == ZipEntry.STORED && (name == "resources.arsc" || name.endsWith(".so"))) {
+                        raf.seek(localHeaderOffset)
+                        raf.readFully(lfhHeader)
+                        val lfhBuf = ByteBuffer.wrap(lfhHeader).order(ByteOrder.LITTLE_ENDIAN)
+                        val lfhNameLen = lfhBuf.getShort(26).toInt() and 0xFFFF
+                        val lfhExtraLen = lfhBuf.getShort(28).toInt() and 0xFFFF
+                        val dataOffset = localHeaderOffset + 30L + lfhNameLen + lfhExtraLen
                         val reqAlign = defaultAlignmentFor(name, stored = true)
-                        if (name == "resources.arsc" || name.endsWith(".so")) {
-                            results[name] = (dataOffset % reqAlign == 0L)
-                        }
+                        results[name] = (dataOffset % reqAlign == 0L)
                     }
-                    pos = dataOffset + compSize
+                    cdPos += 46L + nameLen + extraLen + commentLen
                 }
             }
             return results
