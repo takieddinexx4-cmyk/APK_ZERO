@@ -99,6 +99,8 @@ dependencies {
     implementation(project(":engine-apk"))
     implementation(project(":ui-design"))
 
+    implementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
