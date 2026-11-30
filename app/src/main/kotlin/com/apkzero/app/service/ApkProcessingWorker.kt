@@ -234,8 +234,7 @@ class ApkProcessingWorker @AssistedInject constructor(
                 KEY_STAGE to stage.name,
                 KEY_PROGRESS to fraction,
                 KEY_MESSAGE to message,
-                KEY_LOGS to logs.takeLast(30).joinToString("
-")
+                KEY_LOGS to logs.takeLast(30).joinToString("\n")
             )
         )
     }
@@ -248,8 +247,7 @@ class ApkProcessingWorker @AssistedInject constructor(
         workDataOf(
             KEY_STAGE to ProcessingStage.FAILED.name,
             KEY_ERROR to error,
-            KEY_LOGS to logs.takeLast(30).joinToString("
-")
+            KEY_LOGS to logs.takeLast(30).joinToString("\n")
         )
     )
 

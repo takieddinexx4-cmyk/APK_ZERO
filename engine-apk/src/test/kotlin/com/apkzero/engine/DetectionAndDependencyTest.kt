@@ -22,7 +22,7 @@ class DetectionAndDependencyTest {
 
     @Test
     fun signatureDatabaseParsesAndContainsAtLeast20Networks() {
-        val assetFile = File("../core-data/src/main/assets/ad_signatures_v1.json")
+        val assetFile = listOf(File("../core-data/src/main/assets/ad_signatures_v1.json"), File("core-data/src/main/assets/ad_signatures_v1.json")).first { it.exists() }
         assertTrue("Expected bundled ad_signatures_v1.json", assetFile.exists())
         val db = json.decodeFromString(SignatureDatabase.serializer(), assetFile.readText())
         assertEquals(1, db.schemaVersion)

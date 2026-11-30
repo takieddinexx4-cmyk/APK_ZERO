@@ -210,7 +210,7 @@ class AlignedZipWriter(outputFile: File) : Closeable {
                 }
                 if (eocdIdx < 0) return results
 
-                val eocd = ByteBuffer.wrap(tail, eocdIdx, 22).order(ByteOrder.LITTLE_ENDIAN)
+                val eocd = ByteBuffer.wrap(tail, eocdIdx, 22).slice().order(ByteOrder.LITTLE_ENDIAN)
                 val entryCount = eocd.getShort(10).toInt() and 0xFFFF
                 val cdOffset = eocd.getInt(16).toLong() and 0xFFFFFFFFL
 
